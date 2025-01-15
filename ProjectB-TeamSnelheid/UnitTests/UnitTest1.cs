@@ -1,12 +1,11 @@
 namespace UnitTests
 {
     [TestClass]
-    public class UnitTest1
+    public class TestLogin
     {
         [TestMethod]
         public void TestCheckLoginWithValidCredentials()
         {
-            // Arrange
             var email = "john@example.com";
             var password = "password123!";
             var accountsLogic = new AccountsLogic();
@@ -21,12 +20,10 @@ namespace UnitTests
                 preferences: new List<string>()
             );
 
-            accountsLogic.AddAccountForTesting(expectedUser); // Add test data
+            accountsLogic.AddAccountForTesting(expectedUser);
 
-            // Act
             var result = accountsLogic.CheckLogin(email, password);
 
-            // Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(expectedUser.EmailAddress, result.EmailAddress);
             Assert.AreEqual(expectedUser.Name, result.Name);
@@ -35,7 +32,6 @@ namespace UnitTests
         [TestMethod]
         public void TestCheckLoginWithInvalidCredentials()
         {
-            // Arrange
             var email = "john@example.com"; // Attempting to log in with this email
             var password = "wrongpassword"; // Incorrect password
             var accountsLogic = new AccountsLogic();
@@ -52,10 +48,8 @@ namespace UnitTests
 
             accountsLogic.AddAccountForTesting(testUser); // Add test data
 
-            // Act
             var result = accountsLogic.CheckLogin(email, password);
 
-            // Assert
             Assert.IsNull(result); // User should not be authenticated
         }
 
@@ -79,10 +73,8 @@ namespace UnitTests
 
             accountsLogic.AddAccountForTesting(testUser); // Add test data
 
-            // Act
             var result = accountsLogic.CheckLogin(email, password);
 
-            // Assert
             Assert.IsNull(result); // No user should be authenticated
         }
     }
