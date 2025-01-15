@@ -20,6 +20,7 @@ static class UserLogin
         int attempts = 3;
 
         while (attempts > 0)
+        
         {
             var password = AnsiConsole.Prompt(
                 new TextPrompt<string>("Enter your password:").Secret());

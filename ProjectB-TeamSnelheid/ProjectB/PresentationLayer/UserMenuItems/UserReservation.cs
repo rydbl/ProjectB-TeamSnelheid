@@ -89,7 +89,7 @@ static class UserReservation
 
         List<string> allergyOptions = AccountsLogic.GetAllergyOptions();
 
-        Console.WriteLine($"The first person is the account holder: {accountName}");
+        AnsiConsole.MarkupLine($"The [purple]first person[/] is the account holder: {accountName}");
         var personReservation = new PersonReservation(accountName);
 
         Console.WriteLine($"Would you like to change the allergies of {accountName}?:");
@@ -120,8 +120,9 @@ static class UserReservation
 
         for (int i = 1; i < personCount; i++)
         {
+            Console.WriteLine("");
             var personName = signUpChecker.ValidateName(() =>
-            AnsiConsole.Prompt(new TextPrompt<string>("Enter your Name: ")));
+            AnsiConsole.Prompt(new TextPrompt<string>($"[purple]Person {i + 1}[/](Enter your Name): ")));
 
             var otherPersonReservation = new PersonReservation(personName);
 
