@@ -66,24 +66,30 @@ public class FoodMenu
         return false;
     }
 
-    string formattedPrice;
-
-    if (price.Contains(','))
-        {
-            price = price.Replace(',', '.');
-        }
-
-    if (double.TryParse(price, out double price1))
+    if (!TryParsePrice(price, out string formattedPrice))
     {
-        double realPrice = price1 / 100;
-        formattedPrice = HandleDecimals(realPrice);
-    }
-    else
-    {
-        Console.WriteLine("Nice try Diddy! Pass a valid number next time!");
-        Console.ReadLine();
+        AnsiConsole.MarkupLine("[red]Invalid price format. Please enter a valid number![/]");
         return false;
     }
+
+    // string formattedPrice;
+
+    // if (price.Contains(','))
+    //     {
+    //         price = price.Replace(',', '.');
+    //     }
+
+    // if (double.TryParse(price, out double price1))
+    // {
+    //     double realPrice = price1 / 100;
+    //     formattedPrice = HandleDecimals(realPrice);
+    // }
+    // else
+    // {
+    //     Console.WriteLine("Nice try Diddy! Pass a valid number next time!");
+    //     Console.ReadLine();
+    //     return false;
+    // }
 
     if (!_menuItems.ContainsKey(category))
     {
@@ -154,28 +160,34 @@ public class FoodMenu
         if (newDescription != null) itemToUpdate.Description = newDescription;
         if (newPrice != null)
         {
-            if (newPrice.Contains('.'))
+            if (!TryParsePrice(newPrice, out string formattedPrice))
             {
-                newPrice = newPrice.Replace('.', ',');
-            }
-
-            if (double.TryParse(newPrice, out double price))
-            {
-                double realPrice = price; // 100;
-                Console.WriteLine("test");
-                string formattedPrice = HandleDecimals(realPrice);
-                itemToUpdate.Price = formattedPrice;
-            }
-            else
-            {
-                Console.WriteLine("Nice try Diddy! Pass a valid number next time!\n");
+                AnsiConsole.MarkupLine("[red]Invalid price format. Please enter a valid number![/]");
                 return false;
             }
+
+            itemToUpdate.Price = formattedPrice;
         }
 
         SaveMenu();
 
         return true;
+    }
+
+    private bool TryParsePrice(string input, out string formattedPrice)
+    {
+        formattedPrice = string.Empty;
+
+        input = input.Replace(',', '.');
+
+        if (double.TryParse(input, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double parsedPrice))
+        {
+            double roundedPrice = Math.Round(parsedPrice, 2);
+            formattedPrice = string.Format(CultureInfo.InvariantCulture, "€{0:F2}", roundedPrice);
+            return true;
+        }
+
+        return false;
     }
 
     public static string HandleDecimals(double price)
