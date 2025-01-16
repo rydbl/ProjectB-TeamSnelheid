@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Spectre.Console;
 static class CreateAccount
 {
@@ -208,5 +209,62 @@ static class CreateAccount
     public static void EmailInUse()
     {
         Console.WriteLine("An account with this email already exists.");
+    }
+
+    public static void EmailInvalid()
+    {
+        Console.WriteLine("Email address is invalid.");
+    }
+
+    public static void PhoneNumberInvalid()
+    {
+        Console.WriteLine("Phone number is invalid. It must contain 10 to 15 digits.");
+    }
+
+    public static void DateFormat()
+    {
+        Console.WriteLine("Date is invalid. Please enter a valid date in the format DD-MM-YYYY.");
+    }
+
+    public static void DateInvalid()
+    {
+        Console.WriteLine("Date is invalid. Please enter a valid calendar date.");
+    }
+
+    public static void DateAfter()
+    {
+        Console.WriteLine("Year must not be earlier than 1900.");
+    }
+
+    public static void DateEarlier()
+    {
+        Console.WriteLine("Year must be earlier than 2021");
+    }
+
+    public static void NameInvalid()
+    {
+        Console.WriteLine("Name is invalid. It must contain only letters and be at least 2 characters long.");
+    }
+
+    public static void AdressInvalid()
+    {
+        Console.WriteLine("Address is invalid.");
+    }
+
+    public static void Password8Chars()
+    {
+        Console.WriteLine("Password must be at least 8 characters long.");
+    }
+    public static void PasswordUppercase()
+    {
+        Console.WriteLine("Password must contain at least one uppercase letter.");
+    }
+    public static void PasswordDigit()
+    {
+        Console.WriteLine("Password must contain at least one digit.");
+    }
+    public static void PasswordSpecial()
+    {
+        Console.WriteLine("Password must contain at least one special character.");
     }
 }

@@ -13,22 +13,22 @@ public class SignUpChecker
 
             if (password.Length < 8)
             {
-                Console.WriteLine("Password must be at least 8 characters long.");
+                CreateAccount.Password8Chars();
                 continue;
             }
             else if (!Regex.IsMatch(password, "[A-Z]"))
             {
-                Console.WriteLine("Password must contain at least one uppercase letter.");
+                CreateAccount.PasswordUppercase();
                 continue;
             }
             else if (!Regex.IsMatch(password, "[0-9]"))
             {
-                Console.WriteLine("Password must contain at least one digit.");
+                CreateAccount.PasswordDigit();
                 continue;
             }
             else if (!Regex.IsMatch(password, "[^a-zA-Z0-9]"))
             {
-                Console.WriteLine("Password must contain at least one special character.");
+                CreateAccount.PasswordSpecial();
                 continue;
             }
             else
@@ -50,7 +50,7 @@ public class SignUpChecker
 
             if (!Regex.IsMatch(email, emailPattern))
             {
-                Console.WriteLine("Email address is invalid.");
+                CreateAccount.EmailInvalid();
                 continue;
             }
             else
@@ -71,7 +71,7 @@ public class SignUpChecker
 
             if (!Regex.IsMatch(phoneNumber, phonePattern))
             {
-                Console.WriteLine("Phone number is invalid. It must contain 10 to 15 digits.");
+                CreateAccount.PhoneNumberInvalid();
                 continue;
             }
             else
@@ -91,7 +91,7 @@ public class SignUpChecker
             phoneNumber = getPhoneNumber();
             if (!Regex.IsMatch(phoneNumber, phonePattern) && phoneNumber != String.Empty)
             {
-                Console.WriteLine("Phone number is invalid. It must contain 10 to 15 digits.");
+                CreateAccount.PhoneNumberInvalid();
                 continue;
             }
             else
@@ -117,25 +117,25 @@ public class SignUpChecker
 
             if (!Regex.IsMatch(date, datePattern))
             {
-                Console.WriteLine("Date is invalid. Please enter a valid date in the format DD-MM-YYYY.");
+                CreateAccount.DateFormat();
                 continue;
             }
 
             if (!DateTime.TryParseExact(date, "dd-MM-yyyy", null, DateTimeStyles.None, out DateTime parsedDate))
             {
-                Console.WriteLine("Date is invalid. Please enter a valid calendar date.");
+                CreateAccount.DateInvalid();
                 continue;
             }
 
             if (parsedDate.Year < 1900)
             {
-                Console.WriteLine("Year must not be earlier than 1900.");
+                CreateAccount.DateAfter();
                 continue;
             }
 
             if (parsedDate.Year > 2020)
             {
-                Console.WriteLine("Year must be earlier than 2021");
+                CreateAccount.DateEarlier();
                 continue;
             }
 
@@ -158,7 +158,7 @@ public class SignUpChecker
 
             if (!Regex.IsMatch(name, namePattern))
             {
-                Console.WriteLine("Name is invalid. It must contain only letters and be at least 2 characters long.");
+                CreateAccount.NameInvalid();
                 continue;
             }
 
@@ -181,7 +181,7 @@ public class SignUpChecker
 
             if (!Regex.IsMatch(address, addressPattern))
             {
-                Console.WriteLine("Address is invalid.");
+                CreateAccount.AdressInvalid();
                 continue;
             }
 
