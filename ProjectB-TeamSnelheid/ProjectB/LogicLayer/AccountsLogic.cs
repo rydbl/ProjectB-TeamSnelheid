@@ -2,7 +2,7 @@ using Spectre.Console;
 
 public class AccountsLogic
 {
-    private List<UserModel> _accounts;
+    public List<UserModel> _accounts;
 
     public static UserModel? CurrentAccount { get; set; }
 
@@ -410,68 +410,5 @@ public class AccountsLogic
         if (!string.IsNullOrWhiteSpace(phone)) CurrentAccount.PhoneNumber = phone;
         if (!string.IsNullOrWhiteSpace(address)) CurrentAccount.Address = address;
         CurrentAccount.Preferences = allergies;
-    }
-
-    public void AdminDeleteAccount(string email)
-    {
-        var userToDelete = GetByEmail(email);
-        if (userToDelete != null)
-        {
-            Console.WriteLine($"Name: {userToDelete.Name}");
-            Console.WriteLine($"Email: {userToDelete.EmailAddress}");
-    
-            if (AnsiConsole.Confirm($"Are you sure you want to delete this account?"))
-            {
-                _accounts.Remove(userToDelete);
-                AccountsAccess.WriteAll(_accounts);
-                AnsiConsole.MarkupLine($"Account with email {email} has been [green]successfully[/] deleted.");
-            }
-            else
-            {
-                AnsiConsole.MarkupLine("[red]Operation canceled.[/] No account was deleted.");
-            }
-        }
-    else
-    {
-        AnsiConsole.MarkupLine($"[red]No account found[/] with email {email}.");
-    }
-}
-
-    public void UserDeleteAccount()
-    {
-        if (CurrentAccount == null)
-        {
-            Console.WriteLine("No user is currently logged in.");
-            return;
-        }
-
-        Console.WriteLine($"Are you sure you want to delete your account? This action cannot be undone. (yes/no)");
-        Console.WriteLine($"Name: {CurrentAccount.Name}");
-        Console.WriteLine($"Email: {CurrentAccount.EmailAddress}");
-
-        var confirmation = Console.ReadLine()?.Trim().ToLower();
-        if (confirmation == "yes")
-        {
-            var email = CurrentAccount.EmailAddress;
-            var userToDelete = GetByEmail(email);
-
-            if (userToDelete != null)
-            {
-                _accounts.Remove(userToDelete);
-                AccountsAccess.WriteAll(_accounts);
-                CurrentAccount = null; // Log the user out
-                Console.WriteLine("Your account has been successfully deleted.");
-                Console.ReadLine();
-                StartingMenu.Menu();
-            }
-            else
-            {
-                Console.WriteLine("An error occurred while trying to delete your account.");
-            }
-        }
-        else
-        {
-            Console.WriteLine("Operation canceled. Your account was not deleted.");
-        }
     }
 }

@@ -67,7 +67,7 @@ class AdminRights
             AdminMenu.AdminMenuStart();
         }
 
-        accountsLogic.AdminDeleteAccount(userMail);
+        DeleteUser.AdminDeleteAccount(userMail);
         GoBack.GoBackAdminMenu();
     }
 }

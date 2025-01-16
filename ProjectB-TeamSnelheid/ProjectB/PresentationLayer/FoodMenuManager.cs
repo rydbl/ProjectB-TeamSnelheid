@@ -127,7 +127,6 @@ public  class FoodMenuManager
 
                     if (itemToUpdate != null)
                     {
-                        // Prompt for updated fields (skip any that user doesn't want to change)
                         var newCategory = AnsiConsole.Prompt(
                             new TextPrompt<string>("Enter the new [green]category[/] (or press Enter to skip):").AllowEmpty()
                         );
@@ -174,11 +173,25 @@ public  class FoodMenuManager
                     break;
 
                 case "[yellow]Go back[/]":
-                    // Exit the management loop
                     AnsiConsole.MarkupLine("[bold yellow]Exiting menu management.[/]");
                     AdminMenu.AdminMenuStart();
                     break;
             }
         }
+    }
+
+    public static void InvalidPrice()
+    {
+        AnsiConsole.MarkupLine("[red]Invalid price format. Please enter a valid number![/]");
+    }
+
+    public static void DishExists()
+    {
+        AnsiConsole.MarkupLine("[red]Dish already exists in this category![/]");
+    }
+
+    public static void Display(Table table)
+    {
+        AnsiConsole.Write(table);
     }
 }

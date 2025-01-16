@@ -21,7 +21,7 @@
     "isEmployee": false,
     "reservations": [
       {
-        "Date": "2024-12-13T14:00:00+01:00",
+        "Date": "2024-12-13T13:00:00+00:00",
         "Time": "14:00",
         "EndTime": "16:00",
         "PersonCount": "1",
@@ -71,19 +71,6 @@
     "preferences": []
   },
   {
-    "password": "Paaswoord123!",
-    "dateOfBirth": "11-11-1111",
-    "address": "sesamstraat",
-    "isAdmin": false,
-    "isGuest": false,
-    "isEmployee": false,
-    "reservations": [],
-    "name": "Eric",
-    "emailAddress": "eric@gmail.com",
-    "phoneNumber": "0623456987",
-    "preferences": []
-  },
-  {
     "password": "User rights",
     "dateOfBirth": "",
     "address": "",
@@ -95,34 +82,5 @@
     "emailAddress": "fjenfejw@gmail.com",
     "phoneNumber": "3242432432432",
     "preferences": []
-  },
-  {
-    "password": "User rights",
-    "dateOfBirth": "",
-    "address": "",
-    "isAdmin": false,
-    "isGuest": false,
-    "isEmployee": false,
-    "reservations": [],
-    "name": "yo",
-    "emailAddress": "kanus@gmail.com",
-    "phoneNumber": "24345325435",
-    "preferences": []
-  },
-  {
-    "password": "",
-    "dateOfBirth": "",
-    "address": "eeeeee1111111",
-    "isAdmin": false,
-    "isGuest": true,
-    "isEmployee": false,
-    "reservations": [],
-    "name": "ffff",
-    "emailAddress": "2@d.d",
-    "phoneNumber": "333333333333",
-    "preferences": [
-      "Tree Nuts",
-      "Soy"
-    ]
   }
 ]

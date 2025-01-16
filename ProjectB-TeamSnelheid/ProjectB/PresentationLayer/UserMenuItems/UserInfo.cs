@@ -66,8 +66,6 @@ public class UserInfo()
 
     public static void DeleteAccount()
     {
-        AccountsLogic accountsLogic = new AccountsLogic();
-
-        accountsLogic.UserDeleteAccount();
+        DeleteUser.UserDeleteAccount();
     }
 }

@@ -64,6 +64,7 @@ public static class StartingMenu
             case "[red]Exit[/]":
                 Console.Clear();
                 Console.WriteLine("Thank you for visiting our website!");
+                Environment.Exit(0);
                 break;
             default:
                 Console.Clear();

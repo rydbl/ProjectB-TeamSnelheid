@@ -62,34 +62,15 @@ public class FoodMenu
 {
     if (_menuItems.ContainsKey(category) && _menuItems[category].Any(i => i.Dish.Equals(dish, StringComparison.OrdinalIgnoreCase)))
     {
-        AnsiConsole.MarkupLine("[red]Dish already exists in this category![/]");
+        FoodMenuManager.DishExists();
         return false;
     }
 
     if (!TryParsePrice(price, out string formattedPrice))
     {
-        AnsiConsole.MarkupLine("[red]Invalid price format. Please enter a valid number![/]");
+        FoodMenuManager.InvalidPrice();
         return false;
     }
-
-    // string formattedPrice;
-
-    // if (price.Contains(','))
-    //     {
-    //         price = price.Replace(',', '.');
-    //     }
-
-    // if (double.TryParse(price, out double price1))
-    // {
-    //     double realPrice = price1 / 100;
-    //     formattedPrice = HandleDecimals(realPrice);
-    // }
-    // else
-    // {
-    //     Console.WriteLine("Nice try Diddy! Pass a valid number next time!");
-    //     Console.ReadLine();
-    //     return false;
-    // }
 
     if (!_menuItems.ContainsKey(category))
     {
@@ -162,7 +143,7 @@ public class FoodMenu
         {
             if (!TryParsePrice(newPrice, out string formattedPrice))
             {
-                AnsiConsole.MarkupLine("[red]Invalid price format. Please enter a valid number![/]");
+                FoodMenuManager.InvalidPrice();
                 return false;
             }
 
@@ -218,7 +199,9 @@ public class FoodMenu
         }
 
         AnsiConsole.Clear();
-        AnsiConsole.Write(table);
+
+        FoodMenuManager.Display(table);
+
     }
 
     public static List<string> GetAllergyOptions()
@@ -229,39 +212,6 @@ public class FoodMenu
                     "Wheats", "Dairy"
         };
     }
-
-        // Method to display the food menu using Spectre.Console table
-    // public void DisplayFoodMenu()
-    // {
-    //     LoadMenu();
-    //     // Create a new table with headers
-    //     var table = new Table();
-    //     table.AddColumn("Category");
-    //     table.AddColumn("Dish");
-    //     table.AddColumn("Description");
-    //     table.AddColumn("Price");
-
-    //     // Loop through each category and add the menu items to the table
-    //     foreach (var category in _menuItems)
-    //     {
-    //         // Add the category name as the first row
-    //         table.AddRow(category.Key, "", "", "");
-    //         table.AddRow("[grey]────────────────────────────────────────────[/]", "", "", "");
-
-    //         // Add the menu items for this category
-    //         foreach (var item in category.Value)
-    //         {
-    //             table.AddRow("", item.Dish, item.Description, item.Price);
-    //         }
-
-    //         // Add a line between sections
-    //         table.AddRow("[grey]────────────────────────────────────────────[/]", "", "", "");
-    //     }
-
-    //     // Render the table in the console
-    //     AnsiConsole.Clear();
-    //     AnsiConsole.Render(table);
-    // }
 }
 public static class FoodMenuLoader
 {
