@@ -1,0 +1,16 @@
+{
+  "RestaurantName": "Blind ATe",
+  "Address": "Wijnhaven 61 3011WJ Rotterdam",
+  "PhoneNumber": "\u002B31 10 223 4598",
+  "CuisineType": "Blind experience or A la Carte",
+  "CancellationPolicy": "You can always cancel your reservation in the application or cancel by calling.",
+  "PaymentMethods": "IDeal or Credit Card",
+  "HouseRules": [
+    "No takeaway.",
+    "Pets are allowed, but need to behave.",
+    "We do not serve alcohol under the age of 18.",
+    "No smoking in the restaurant.",
+    "Kindly keep your personal belongings with you; we are not responsible for lost items."
+  ],
+  "OpeningHours": "10:00 - 00:00"
+}

@@ -7,14 +7,10 @@
     "isGuest": false,
     "isEmployee": false,
     "reservations": [],
-    "name": "John DOe",
+    "name": "John Doe",
     "emailAddress": "john@example.com",
     "phoneNumber": "1234567890",
-    "preferences": [
-      "Tree Nuts",
-      "Soy",
-      "Fish"
-    ]
+    "preferences": []
   },
   {
     "password": "adminpass",
