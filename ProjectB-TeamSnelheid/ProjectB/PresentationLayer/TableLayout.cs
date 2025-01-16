@@ -24,7 +24,11 @@ public static class TableLayout
         Console.WriteLine("|        │ T13│        │ T14│      │ T15│        │ T16│           |");
         Console.WriteLine("|        └────┘        └────┘      └────┘        └────┘           |");
         Console.WriteLine("|         (6P)          (6P)        (6P)          (6P)            |");
-        
+        Console.WriteLine("|                                                                 |");
+        Console.WriteLine("|   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐   ┌────┐  |");
+        Console.WriteLine("|   │ T17│   │ T18│   │ T19│   │ T20│   │ T21│   │ T22│   │ T23│  |");
+        Console.WriteLine("|   └────┘   └────┘   └────┘   └────┘   └────┘   └────┘   └────┘  |");
+        Console.WriteLine("|    (1P)     (1P)     (1P)     (1P)     (1P)     (1P)     (1P)   |");
 
         // Print bottom border
         Console.WriteLine($"{divider[0]}-----------------------------------------------------------------{divider[2]}");
