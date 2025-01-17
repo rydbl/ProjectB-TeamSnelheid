@@ -23,26 +23,7 @@
     "isAdmin": true,
     "isGuest": false,
     "isEmployee": false,
-    "reservations": [
-      {
-        "Date": "2024-12-13T14:00:00+01:00",
-        "Time": "14:00",
-        "EndTime": "16:00",
-        "PersonCount": "1",
-        "TableNumber": 16,
-        "TotalPrice": 0,
-        "isPaid": false,
-        "People": [
-          {
-            "Name": "qwer",
-            "BlindExperience": false,
-            "Food": [],
-            "Allergies": [],
-            "price": 0
-          }
-        ]
-      }
-    ],
+    "reservations": [],
     "name": "Admin Jane",
     "emailAddress": "admin@example.com",
     "phoneNumber": "987654321",
@@ -64,7 +45,7 @@
   {
     "password": "Qwerty123!",
     "dateOfBirth": "01-11-2002",
-    "address": "dfter 123",
+    "address": "after 123",
     "isAdmin": false,
     "isGuest": false,
     "isEmployee": true,
@@ -73,59 +54,5 @@
     "emailAddress": "ryan@gmail.com",
     "phoneNumber": "1234567890",
     "preferences": []
-  },
-  {
-    "password": "User rights",
-    "dateOfBirth": "",
-    "address": "",
-    "isAdmin": false,
-    "isGuest": false,
-    "isEmployee": false,
-    "reservations": [],
-    "name": "fe",
-    "emailAddress": "fjenfejw@gmail.com",
-    "phoneNumber": "3242432432432",
-    "preferences": []
-  },
-  {
-    "password": "Qwerty123!",
-    "dateOfBirth": "",
-    "address": "",
-    "isAdmin": false,
-    "isGuest": false,
-    "isEmployee": true,
-    "reservations": [],
-    "name": "Rienn",
-    "emailAddress": "rien@gmail.com",
-    "phoneNumber": "1231231233",
-    "preferences": []
-  },
-  {
-    "password": "",
-    "dateOfBirth": "",
-    "address": "",
-    "isAdmin": false,
-    "isGuest": true,
-    "isEmployee": false,
-    "reservations": [],
-    "name": "Pien",
-    "emailAddress": "pien@gmail.com",
-    "phoneNumber": "123123123123",
-    "preferences": []
-  },
-  {
-    "password": "",
-    "dateOfBirth": "01-01-2000",
-    "address": "",
-    "isAdmin": false,
-    "isGuest": true,
-    "isEmployee": false,
-    "reservations": [],
-    "name": "pientje ",
-    "emailAddress": "pientje@gmail.com",
-    "phoneNumber": "123123123123",
-    "preferences": [
-      "Tree Nuts"
-    ]
   }
 ]
