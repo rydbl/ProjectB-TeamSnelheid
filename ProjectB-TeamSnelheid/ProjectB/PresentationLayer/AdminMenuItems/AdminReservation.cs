@@ -222,10 +222,6 @@ static class AdminReservation
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
-            else
-            {
-                Console.WriteLine("None");
-            }
         }
         GoBack.GoBackReservationOption();
     }
@@ -246,11 +242,6 @@ static class AdminReservation
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
-            else
-            {
-                Console.WriteLine("None");
-            }
-
         }
     }
 
@@ -609,10 +600,6 @@ public class EmployeeReservation
                 {
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
-            }
-            else
-            {
-                Console.WriteLine("None");
             }
         }
     }
