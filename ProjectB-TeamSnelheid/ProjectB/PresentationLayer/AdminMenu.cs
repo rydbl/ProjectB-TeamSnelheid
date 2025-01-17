@@ -1,12 +1,10 @@
 using System.Collections;
 using Spectre.Console;
 
- static class AdminMenu
-
- {
+static class AdminMenu
+{
     public static void AdminMenuStart()
     {
-        
         var choices = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
                 .Title("Welcome to the Admin menu!")

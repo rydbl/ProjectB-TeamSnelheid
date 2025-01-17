@@ -1,29 +1,30 @@
 using Spectre.Console;
-public class DeleteUser {
-        public static void AdminDeleteAccount(string email)
+public class DeleteUser
+{
+    public static void AdminDeleteAccount(string email)
+    {
+        AccountsLogic accountsLogic = new AccountsLogic();
+        var userToDelete = accountsLogic.GetByEmail(email);
+        if (userToDelete != null)
         {
-            AccountsLogic accountsLogic = new AccountsLogic();
-            var userToDelete = accountsLogic.GetByEmail(email);
-            if (userToDelete != null)
+            Console.WriteLine($"Name: {userToDelete.Name}");
+            Console.WriteLine($"Email: {userToDelete.EmailAddress}");
+    
+            if (AnsiConsole.Confirm($"Are you sure you want to delete this account?"))
             {
-                Console.WriteLine($"Name: {userToDelete.Name}");
-                Console.WriteLine($"Email: {userToDelete.EmailAddress}");
-        
-                if (AnsiConsole.Confirm($"Are you sure you want to delete this account?"))
-                {
-                    accountsLogic._accounts.Remove(userToDelete);
-                    AccountsAccess.WriteAll(accountsLogic._accounts);
-                    AnsiConsole.MarkupLine($"Account with email {email} has been [green]successfully[/] deleted.");
-                }
-                else
-                {
-                    AnsiConsole.MarkupLine("[red]Operation canceled.[/] No account was deleted.");
-                }
+                accountsLogic._accounts.Remove(userToDelete);
+                AccountsAccess.WriteAll(accountsLogic._accounts);
+                AnsiConsole.MarkupLine($"Account with email {email} has been [green]successfully[/] deleted.");
             }
             else
             {
-                AnsiConsole.MarkupLine($"[red]No account found[/] with email {email}.");
+                AnsiConsole.MarkupLine("[red]Operation canceled.[/] No account was deleted.");
             }
+        }
+        else
+        {
+            AnsiConsole.MarkupLine($"[red]No account found[/] with email {email}.");
+        }
     }
 
     public static void UserDeleteAccount()
@@ -65,5 +66,4 @@ public class DeleteUser {
             Console.WriteLine("Operation canceled. Your account was not deleted.");
         }
     }
-
 }

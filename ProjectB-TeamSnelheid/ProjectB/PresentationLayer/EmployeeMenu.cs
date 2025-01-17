@@ -1,8 +1,7 @@
 using Spectre.Console;
 
- static class EmployeeMenu
-
- {
+static class EmployeeMenu
+{
     public static void EmployeeMenuStart()
     {
         
@@ -42,7 +41,7 @@ using Spectre.Console;
                 Console.WriteLine("You successfully logged out.");
                 StartingMenu.Menu();
                 break;
-            default: //Not necessary needed
+            default:
                 Console.WriteLine("Invalid option selected. Please try again.");
                 EmployeeMenuStart();
                 break;

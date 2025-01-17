@@ -292,8 +292,7 @@ static class UserReservation
             {
                 Console.WriteLine("Invalid input");
             }
-        }
-        
+        } 
     }
 
     public static void CancelReservation()
@@ -307,8 +306,6 @@ static class UserReservation
             Console.WriteLine("No account is currently logged in.");
             StartingMenu.Menu();
         }
-
-        // ViewReservation();
 
         if (user.Reservations == null || user.Reservations.Count == 0)
         {
@@ -375,6 +372,5 @@ static class UserReservation
                 Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End Time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
             }
         }
-        // UserMenu.UserMenuStart();
     }
 }

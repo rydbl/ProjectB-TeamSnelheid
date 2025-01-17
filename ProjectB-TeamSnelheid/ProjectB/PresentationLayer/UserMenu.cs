@@ -1,8 +1,7 @@
 using Spectre.Console;
 
- static class UserMenu
-
- {
+static class UserMenu
+{
     public static void UserMenuStart()
     {
         AccountsLogic accountsLogic = new AccountsLogic();
@@ -104,4 +103,4 @@ using Spectre.Console;
                 break;
         }
     }
- }
+}
