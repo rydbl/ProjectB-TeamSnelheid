@@ -67,7 +67,14 @@ static class UserLogin
         {
             AnsiConsole.MarkupLine($"Welcome [green3_1]{user.Name}[/]!");
             AccountsLogic.CurrentAccount = user;
-            UserMenu.UserMenuStart();
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
         }
         else
         {

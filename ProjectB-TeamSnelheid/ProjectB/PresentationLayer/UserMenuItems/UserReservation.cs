@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using Spectre.Console;
 static class UserReservation
@@ -33,7 +34,14 @@ static class UserReservation
         if (accountsLogic.HasReservationForTimeSlot(email, date, time))
         {
             Console.WriteLine("You already have a reservation for this time slot.");
-            UserMenu.UserMenuStart();
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
             return;
         }
 
@@ -44,7 +52,14 @@ static class UserReservation
         if (Reservation.ValidPersonCount(person))
         {
             Console.WriteLine("Invalid input. Please enter a valid number.");
-            UserMenu.UserMenuStart();
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
             return;
         }
 
@@ -54,7 +69,14 @@ static class UserReservation
         {
             Console.Clear();
             Console.WriteLine("For reservations of more than 6 people, please call the restaurant.");
-            UserMenu.UserMenuStart();
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
             return;
         }
 
@@ -65,7 +87,14 @@ static class UserReservation
         if (availableTables.Count == 0)
         {
             Console.WriteLine("No tables available for the selected time.");
-            UserMenu.UserMenuStart();
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
             return;
         }
 
@@ -191,7 +220,14 @@ static class UserReservation
         accountsLogic.AddReservation(email, reservation);
 
         Console.WriteLine($"\nReservation complete!");
-        UserMenu.UserMenuStart();
+        if (user.IsGuest)
+        {
+            GuestMenu.GuestMenuStart();
+        }
+        else
+        {
+            UserMenu.UserMenuStart(); 
+        }
     }
 
     private static void HandleFoodSelection(PersonReservation personReservation, FoodMenu foodMenu, string personName)
@@ -310,7 +346,14 @@ static class UserReservation
         if (user.Reservations == null || user.Reservations.Count == 0)
         {
             Console.WriteLine("No reservations found.");
-            UserMenu.UserMenuStart();
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
         }
 
         var reservationSelection = AnsiConsole.Prompt(
@@ -344,7 +387,14 @@ static class UserReservation
             Console.WriteLine("Cancellation aborted.");
         }
 
-        UserMenu.UserMenuStart();
+        if (user.IsGuest)
+        {
+            GuestMenu.GuestMenuStart();
+        }
+        else
+        {
+            UserMenu.UserMenuStart(); 
+        }
     }
 
     public static void ViewReservation()

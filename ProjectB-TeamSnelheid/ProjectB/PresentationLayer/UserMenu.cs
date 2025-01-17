@@ -37,9 +37,15 @@ static class UserMenu
                 Console.Clear();
                 var foodMenu = new FoodMenu();
                 foodMenu.DisplayFoodMenu();
-                GoBack.GoBackUserMenu();
+                if (user.IsGuest)
+                {
+                    GuestMenu.GuestMenuStart();
+                }
+                else
+                {
+                    UserMenuStart(); 
+                }
                 Console.Clear();
-                UserMenuStart();
                 break;
             case "View Restaurant Information":
                 Console.Clear();
