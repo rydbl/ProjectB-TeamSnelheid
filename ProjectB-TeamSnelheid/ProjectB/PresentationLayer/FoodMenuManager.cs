@@ -10,10 +10,10 @@ public  class FoodMenuManager
         foodMenu = new FoodMenu();  // Create an instance of FoodMenu to manage the menu
     }
 
-    public void ManageMenu()
+    public void ManageMenu(string rights = "Admin")
     {
         List<string> options = foodMenu._menuItems.Keys.ToList();
-        options.Add("[yellow]Go back to Admin Menu[/]");
+        options.Add($"[yellow]Go back to {rights} Menu[/]");
         while (true)
         {
             // Display options to the user
@@ -30,9 +30,15 @@ public  class FoodMenuManager
                             .Title("Select a [green]category[/]:")
                             .AddChoices(options));
                     
-                    if (category == "[yellow]Go back to Admin Menu[/]")
+                    if (category == $"[yellow]Go back to {rights} Menu[/]")
                     {
+                        if (rights != "Admin")
+                        {
+                            EmployeeMenu.EmployeeMenuStart();
+                            return;
+                        }
                         AdminMenu.AdminMenuStart();
+                        return;
                     }
 
                     var dish = AnsiConsole.Ask<string>("Enter the [green]dish name[/]:");
@@ -44,12 +50,12 @@ public  class FoodMenuManager
                     if (isAdded)
                     {
                         AnsiConsole.MarkupLine("[green]Item added successfully![/]");
-                        GoBack.GoBackManageMenu();
+                        GoBack.GoBackManageMenu(rights);
                     }
                     else
                     {
                         AnsiConsole.MarkupLine("[red]No item has been added![/]");
-                        GoBack.GoBackManageMenu();
+                        GoBack.GoBackManageMenu(rights);
                     }
                     break;
 
@@ -60,9 +66,15 @@ public  class FoodMenuManager
                         .AddChoices(options)
                     );
 
-                    if (category1 == "[yellow]Go back to Admin Menu[/]")
+                    if (category1 == $"[yellow]Go back to {rights} Menu[/]")
                     {
+                        if (rights != "Admin")
+                        {
+                            EmployeeMenu.EmployeeMenuStart();
+                            return;
+                        }
                         AdminMenu.AdminMenuStart();
+                        return;
                     }
 
                     List<string> dishesInCategory = new List<string>();
@@ -87,12 +99,12 @@ public  class FoodMenuManager
                     if (foodMenu.DeleteItem(dishToDelete))
                     {
                         AnsiConsole.MarkupLine("[green]Item deleted successfully![/]");
-                        GoBack.GoBackManageMenu();
+                        GoBack.GoBackManageMenu(rights);
                     }
                     else
                     {
                         AnsiConsole.MarkupLine("[red]Item not found![/]");
-                        GoBack.GoBackManageMenu();
+                        GoBack.GoBackManageMenu(rights);
                     }
                     break;
 
@@ -102,9 +114,15 @@ public  class FoodMenuManager
                         .Title("Select the [green]category[/] of the dish you'd like to update:")
                         .AddChoices(options)
                     );
-                    if (category2 == "[yellow]Go back to Admin Menu[/]")
+                    if (category2 == $"[yellow]Go back to {rights} Menu[/]")
                     {
+                        if (rights != "Admin")
+                        {
+                            EmployeeMenu.EmployeeMenuStart();
+                            return;
+                        }
                         AdminMenu.AdminMenuStart();
+                        return;
                     }
                     List<string> dishesInCategory1 = new List<string>();
 
@@ -151,29 +169,34 @@ public  class FoodMenuManager
                         {
                             AnsiConsole.MarkupLine("[green]Item updated successfully![/]");
 
-                            GoBack.GoBackManageMenu();
+                            GoBack.GoBackManageMenu(rights);
                         }
                         else
                         {
                             AnsiConsole.MarkupLine("[red]Item not updated![/]");
 
-                            GoBack.GoBackManageMenu();
+                            GoBack.GoBackManageMenu(rights);
                         }
                     }
                     else
                     {
                         AnsiConsole.MarkupLine("[red]Dish not found![/]");
                         
-                        GoBack.GoBackManageMenu();
+                        GoBack.GoBackManageMenu(rights);
                     }
                     break;
                 case "Display Menu":
                     foodMenu.DisplayFoodMenu();
-                    GoBack.GoBackManageMenu();
+                    GoBack.GoBackManageMenu(rights);
                     break;
 
                 case "[yellow]Go back[/]":
                     AnsiConsole.MarkupLine("[bold yellow]Exiting menu management.[/]");
+                    if (rights != "Admin")
+                    {
+                        EmployeeMenu.EmployeeMenuStart();
+                        break;
+                    }
                     AdminMenu.AdminMenuStart();
                     break;
             }

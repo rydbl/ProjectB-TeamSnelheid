@@ -94,7 +94,7 @@ static class GoBack
         }
     }
     
-    public static void GoBackManageMenu()
+    public static void GoBackManageMenu(string rights = "Admin")
     {
         var choices = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
@@ -109,7 +109,7 @@ static class GoBack
         {
             Console.Clear();  
             var foodMenuManager = new FoodMenuManager();
-            foodMenuManager.ManageMenu();
+            foodMenuManager.ManageMenu(rights);
             // AdminMenu.AdminMenuStart();
         }
     }

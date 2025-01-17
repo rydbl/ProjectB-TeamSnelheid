@@ -13,22 +13,19 @@ static class EmployeeMenu
                 .AddChoices(new[] {
                         "Make a reservation", "Change a reservation",
                         "Cancel reservation", "View reservations", 
-                        "Edit Food menu", "Log out"        
+                        "Edit Food menu", "[red]Log out[/]"        
                 }));
 
         switch (choices)
         {
             case "Make a reservation":
                 EmployeeReservation.MakeReservationEmployee();
-                EmployeeMenuStart();
                 break;
             case "Change a reservation":
                 EmployeeReservation.ChangeReservationEmployee();
-                EmployeeMenuStart();
                 break;
             case "Cancel reservation":
                 EmployeeReservation.CancelReservationEmployee();
-                EmployeeMenuStart();
                 break;
             case "View reservations":
                 EmployeeReservation.ViewReservationEmployee();
@@ -37,7 +34,7 @@ static class EmployeeMenu
             case "Edit Food menu":
                 Console.Clear();
                 var foodMenuManager = new FoodMenuManager();
-                foodMenuManager.ManageMenu();
+                foodMenuManager.ManageMenu("Employee");
                 break;
              case "[red]Log out[/]":
                 Console.WriteLine("You successfully logged out.");

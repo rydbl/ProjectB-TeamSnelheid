@@ -205,6 +205,10 @@ static class AdminReservation
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
+            else
+            {
+                Console.WriteLine("None");
+            }
         }
         GoBack.GoBackReservationOption();
     }
@@ -225,6 +229,11 @@ static class AdminReservation
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
+            else
+            {
+                Console.WriteLine("None");
+            }
+
         }
     }
 
@@ -238,7 +247,7 @@ static class AdminReservation
 
         if (mailWithReservation.Count < 1)
         {
-            Console.WriteLine("How can you change a reservation without one?");
+            Console.WriteLine("There's no reservation to be modified");
             GoBack.GoBackReservationOption();
         }
 
@@ -545,6 +554,10 @@ public class EmployeeReservation
                 {
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
+            }
+            else
+            {
+                Console.WriteLine("None");
             }
         }
     }
