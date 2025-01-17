@@ -117,7 +117,7 @@ static class CreateAccount
             AnsiConsole.WriteLine(allergy);
         }
 
-        accountsLogic.CreateGuestUser(name, email, phoneNumber, "" ,dateOfBirth, address, allergies);
+        accountsLogic.CreateGuestUser(name, email, phoneNumber, "", dateOfBirth, address, allergies);
 
         Console.Clear();
         UserLogin.NewUserLogin(email, "");

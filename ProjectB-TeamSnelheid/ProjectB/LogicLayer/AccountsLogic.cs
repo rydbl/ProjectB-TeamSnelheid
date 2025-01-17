@@ -102,6 +102,10 @@ public class AccountsLogic
     {
         if (user == null || string.IsNullOrEmpty(password))
         {
+            if (password == "")
+            {
+                return user.Password == password;
+            }
             return false;
         }
 
@@ -135,12 +139,9 @@ public class AccountsLogic
         
     }
 
-    public void CreateGuestUser(string name, string email, string phone, string password, string dateOfBirth = "", string address = "", List<string> preferences = null)
+    public void CreateGuestUser(string name, string email, string phone, string password = "", string dateOfBirth = "", string address = "", List<string> preferences = null)
     {
-        var guest = new UserModel(name, email, phone, "", dateOfBirth, address, preferences)
-        {
-            IsGuest = true
-        };
+        var guest = UserModel.CreateGuestUser(name, email, phone, password, dateOfBirth, address, preferences);
         UpdateList(guest);
     }
 

@@ -52,4 +52,13 @@ public class UserModel : GuestModel
         };
         return employee;
     }
+    
+    public static UserModel CreateGuestUser(string name, string email, string phone, string password, string dateOfBirth = "", string address = "", List<string> preferences = null)
+    {
+        var guest = new UserModel(name, email, phone, password, dateOfBirth, address, preferences)
+        {
+            IsGuest = true
+        };
+        return guest;
+    }
 }
