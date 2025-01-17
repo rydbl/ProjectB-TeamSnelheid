@@ -21,6 +21,23 @@ static class GoBack
             UserMenu.UserMenuStart();
         }
     }
+    public static void GoBackGuestMenu()
+    {
+        var choices = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .Title("")
+                .PageSize(3)
+                .MoreChoicesText("[grey](Move up and down to reveal more choices)")
+                .AddChoices(new[] {
+                        Enter           
+                }));   
+                
+        if (choices == Enter)
+        {
+            Console.Clear();
+            GuestMenu.GuestMenuStart();
+        }
+    }
 
     public static void GoBackAdminMenu()
     {
