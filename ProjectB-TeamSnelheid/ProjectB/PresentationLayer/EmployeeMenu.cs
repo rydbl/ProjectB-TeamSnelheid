@@ -35,9 +35,11 @@ static class EmployeeMenu
                 EmployeeMenuStart();
                 break;
             case "Edit Food menu":
-                Console.WriteLine("This feature is not yet implemented");
+                Console.Clear();
+                var foodMenuManager = new FoodMenuManager();
+                foodMenuManager.ManageMenu();
                 break;
-             case "Log out":
+             case "[red]Log out[/]":
                 Console.WriteLine("You successfully logged out.");
                 StartingMenu.Menu();
                 break;
