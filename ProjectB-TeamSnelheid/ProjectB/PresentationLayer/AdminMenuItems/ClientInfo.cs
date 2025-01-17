@@ -36,7 +36,7 @@ class ClientInfo
         AccountsLogic accountsLogic = new AccountsLogic();
         List<string> allUsersMail = accountsLogic.LoadAllUsersMail();
         allUsersMail.Add("[yellow]Go back to Admin Menu[/]");
-
+        
         var userMail = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
                 .Title("Select a user you want to change:")
@@ -50,7 +50,9 @@ class ClientInfo
         }
 
         var user = accountsLogic.GetByEmail(userMail);
-       
+        List<string> allergyOptions = AccountsLogic.GetAllergyOptions();
+        List<string> userAllergies = user.Preferences;
+
         var newName = AnsiConsole.Prompt(
             new TextPrompt<string>($"Enter a Name: [grey](press enter to keep {user.Name})[/]").AllowEmpty());
 
@@ -66,22 +68,34 @@ class ClientInfo
         var address = AnsiConsole.Prompt(
             new TextPrompt<string>($"Enter an address: [grey](press enter to keep {user.Address})[/]").AllowEmpty());
 
-        var allergies = AnsiConsole.Prompt(
-            new MultiSelectionPrompt<string>()
-                .Title("Does the client have any allergies?")
-                .NotRequired()
-                .PageSize(10)
-                .MoreChoicesText("[grey](Move up and down to reveal more fruits)[/]")
-                .InstructionsText(
-                    "[grey](Press [blue]<space>[/] to choose your allergy, " + 
-                    "[green]<enter>[/] to accept)[/]")
-                .AddChoices(new[] {
-                    "Tree Nuts", "Soy", "Fish",
-                    "Peanuts", "Shellfish", "Eggs",
-                    "Wheats", "Dairy"
-        }));
+        // var allergies = AnsiConsole.Prompt(
+        //     new MultiSelectionPrompt<string>()
+        //         .Title("Does the client have any allergies?")
+        //         .NotRequired()
+        //         .PageSize(10)
+        //         .MoreChoicesText("[grey](Move up and down to reveal more fruits)[/]")
+        //         .InstructionsText(
+        //             "[grey](Press [blue]<space>[/] to choose your allergy, " + 
+        //             "[green]<enter>[/] to accept)[/]")
+        //         .AddChoices(new[] {
+        //             "Tree Nuts", "Soy", "Fish",
+        //             "Peanuts", "Shellfish", "Eggs",
+        //             "Wheats", "Dairy"
+        // }));
+        var allergyPrompt = new MultiSelectionPrompt<string>()
+            .Title("Update allergies [grey](use <space> to select/deselect)[/]:")
+            .NotRequired()
+            .PageSize(10)
+            .AddChoices(allergyOptions);
+        
+        foreach (var allergy in userAllergies.Where(allergyOptions.Contains))
+        {
+            allergyPrompt.Select(allergy);
+        }
 
-        accountsLogic.UpdateChangesClientInfo(userMail, newName, phoneNumber, email, dateOfBirth, address, allergies);
+        var updatedAllergies = AnsiConsole.Prompt(allergyPrompt);
+
+        accountsLogic.UpdateChangesClientInfo(userMail, newName, phoneNumber, email, dateOfBirth, address, updatedAllergies);
 
         Console.WriteLine($"\nChanges made!");
         
