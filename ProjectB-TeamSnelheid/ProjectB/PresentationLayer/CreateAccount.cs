@@ -132,11 +132,11 @@ static class CreateAccount
             AnsiConsole.Prompt(new TextPrompt<string>("Enter a Name: ")));
 
         var dateOfBirth = signUpChecker.ValidateDate(() =>
-            AnsiConsole.Prompt(new TextPrompt<string>("Enter a Date of Birth (DD-MM-YYYY): ")));
+            AnsiConsole.Prompt(new TextPrompt<string>("Enter a Date of Birth (DD-MM-YYYY): (optional)").AllowEmpty()));
         
         var address = signUpChecker.ValidateAddress
         (() =>
-            AnsiConsole.Prompt(new TextPrompt<string>("Enter an Address: ")));
+            AnsiConsole.Prompt(new TextPrompt<string>("Enter an Address: (optional)").AllowEmpty()));
 
 
         var phoneNumber = signUpChecker.PhoneNumberRules(() =>

@@ -86,5 +86,18 @@
     "emailAddress": "fjenfejw@gmail.com",
     "phoneNumber": "3242432432432",
     "preferences": []
+  },
+  {
+    "password": "Qwerty123!",
+    "dateOfBirth": "",
+    "address": "",
+    "isAdmin": false,
+    "isGuest": false,
+    "isEmployee": true,
+    "reservations": [],
+    "name": "Rienn",
+    "emailAddress": "rien@gmail.com",
+    "phoneNumber": "1231231233",
+    "preferences": []
   }
 ]

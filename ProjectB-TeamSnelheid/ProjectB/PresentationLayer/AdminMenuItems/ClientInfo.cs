@@ -68,20 +68,6 @@ class ClientInfo
         var address = AnsiConsole.Prompt(
             new TextPrompt<string>($"Enter an address: [grey](press enter to keep {user.Address})[/]").AllowEmpty());
 
-        // var allergies = AnsiConsole.Prompt(
-        //     new MultiSelectionPrompt<string>()
-        //         .Title("Does the client have any allergies?")
-        //         .NotRequired()
-        //         .PageSize(10)
-        //         .MoreChoicesText("[grey](Move up and down to reveal more fruits)[/]")
-        //         .InstructionsText(
-        //             "[grey](Press [blue]<space>[/] to choose your allergy, " + 
-        //             "[green]<enter>[/] to accept)[/]")
-        //         .AddChoices(new[] {
-        //             "Tree Nuts", "Soy", "Fish",
-        //             "Peanuts", "Shellfish", "Eggs",
-        //             "Wheats", "Dairy"
-        // }));
         var allergyPrompt = new MultiSelectionPrompt<string>()
             .Title("Update allergies [grey](use <space> to select/deselect)[/]:")
             .NotRequired()
