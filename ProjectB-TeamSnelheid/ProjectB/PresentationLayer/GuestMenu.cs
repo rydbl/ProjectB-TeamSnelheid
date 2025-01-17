@@ -37,14 +37,14 @@ static class GuestMenu
                 Console.Clear();
                 var foodMenu = new FoodMenu();
                 foodMenu.DisplayFoodMenu();
-                GoBack.GoBackUserMenu();
+                GoBack.GoBackGuestMenu();
                 Console.Clear();
                 GuestMenuStart();
                 break;
             case "View Restaurant Information":
                 Console.Clear();
                 RestaurantInformation.PrintRestaurantInformation();
-                GoBack.GoBackUserMenu();
+                GoBack.GoBackGuestMenu();
                 break;
             case "[red]Log out[/]":
                 Console.Clear();
