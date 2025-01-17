@@ -212,16 +212,22 @@ static class AdminReservation
         var allUsers = accountsLogic.LoadAllUsers();
 
         Console.WriteLine($"Reservations: \n");
+        bool noRes = true;
         foreach (var user in allUsers)
         {
             if (user.Reservations.Count > 0)
             {
+                noRes = false;
                 Console.WriteLine($"Name: {user.Name}\nemail: {user.EmailAddress}:");
                 foreach (Reservation reservation in user.Reservations)
                 {
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
+        }
+        if (noRes)
+        {
+            Console.WriteLine("\nNone");
         }
         GoBack.GoBackReservationOption();
     }
@@ -232,16 +238,22 @@ static class AdminReservation
         var allUsers = accountsLogic.LoadAllUsers();
 
         Console.WriteLine($"Reservations: \n");
+        bool noRes = true;
         foreach (var user in allUsers)
         {
             if (user.Reservations.Count > 0)
             {
+                noRes = false;
                 Console.WriteLine($"Name: {user.Name}\nemail: {user.EmailAddress}:");
                 foreach (Reservation reservation in user.Reservations)
                 {
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
+        }
+        if (noRes)
+        {
+            Console.WriteLine("None");
         }
     }
 
@@ -591,16 +603,22 @@ public class EmployeeReservation
         var allUsers = accountsLogic.LoadAllUsers();
 
         Console.WriteLine($"Reservations: \n");
+        bool noRes = true;
         foreach (var user in allUsers)
         {
             if (user.Reservations.Count > 0)
             {
+                noRes = false;
                 Console.WriteLine($"Name: {user.Name}\nemail: {user.EmailAddress}:");
                 foreach (Reservation reservation in user.Reservations)
                 {
                     Console.WriteLine($"  - Date: {reservation.Date.ToString("dd-MM-yyyy")}\n  - Start Time: {reservation.Time}\n  - End time: {reservation.EndTime}\n  - People: {reservation.PersonCount}\n  - Table: {reservation.TableNumber}\n");
                 }
             }
+        }
+        if (noRes)
+        {
+            Console.WriteLine("None");
         }
     }
 
