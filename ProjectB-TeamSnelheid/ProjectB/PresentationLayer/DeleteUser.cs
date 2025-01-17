@@ -7,10 +7,12 @@ public class DeleteUser
         var userToDelete = accountsLogic.GetByEmail(email);
         if (userToDelete != null)
         {
+            Console.WriteLine($"Are you sure you want to delete your account? This action cannot be undone. (yes/no)");
             Console.WriteLine($"Name: {userToDelete.Name}");
             Console.WriteLine($"Email: {userToDelete.EmailAddress}");
     
-            if (AnsiConsole.Confirm($"Are you sure you want to delete this account?"))
+            var confirmation = Console.ReadLine()?.Trim().ToLower();
+            if (confirmation == "yes")
             {
                 accountsLogic._accounts.Remove(userToDelete);
                 AccountsAccess.WriteAll(accountsLogic._accounts);
