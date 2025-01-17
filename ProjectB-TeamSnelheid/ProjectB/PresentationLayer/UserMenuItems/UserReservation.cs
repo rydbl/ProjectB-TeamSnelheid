@@ -16,11 +16,25 @@ static class UserReservation
         if (email == null || accountName == null)
         {
             Console.WriteLine("No account is currently logged in.");
+            StartingMenu.Menu();
             return;
         }
 
         DateTime date = Calendar.CalendarDate();
         List<string> timeOptions = Calendar.GetTimeOptions(date);
+
+        if (timeOptions.Count == 0)
+        {
+            Console.WriteLine("No tables available today, try a different date");
+            if (user.IsGuest)
+            {
+                GuestMenu.GuestMenuStart();
+            }
+            else
+            {
+                UserMenu.UserMenuStart(); 
+            }
+        }
 
         var time = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
@@ -68,7 +82,7 @@ static class UserReservation
         if (personCount > 6)
         {
             Console.Clear();
-            Console.WriteLine("For reservations of more than 6 people, please call the restaurant.");
+            Console.WriteLine("Please call the restaurant for reservations for more than 6 people.");
             if (user.IsGuest)
             {
                 GuestMenu.GuestMenuStart();
@@ -349,10 +363,12 @@ static class UserReservation
             if (user.IsGuest)
             {
                 GuestMenu.GuestMenuStart();
+                return;
             }
             else
             {
                 UserMenu.UserMenuStart(); 
+                return;
             }
         }
 
@@ -390,10 +406,12 @@ static class UserReservation
         if (user.IsGuest)
         {
             GuestMenu.GuestMenuStart();
+            return;
         }
         else
         {
             UserMenu.UserMenuStart(); 
+            return;
         }
     }
 

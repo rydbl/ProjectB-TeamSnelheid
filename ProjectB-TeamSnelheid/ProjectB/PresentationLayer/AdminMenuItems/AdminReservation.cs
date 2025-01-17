@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Spectre.Console;
 static class AdminReservation
 {
@@ -22,6 +23,13 @@ static class AdminReservation
         DateTime date = Calendar.CalendarDate();
         List<string> timeOptions = Calendar.GetTimeOptions(date);
 
+        if (timeOptions.Count == 0)
+        {
+            Console.WriteLine("No tables available today, try a different date");
+            GoBack.GoBackReservationOption();
+            return;
+        }
+
         var time = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
                 .Title("Select a reservation time:")
@@ -38,6 +46,14 @@ static class AdminReservation
         if (!int.TryParse(personCountInput, out int personCount) || personCount <= 0)
         {
             Console.WriteLine("Invalid input. Please enter a valid number.");
+            GoBack.GoBackReservationOption();
+            return;
+        }
+
+        if (personCount > 6)
+        {
+            Console.WriteLine("Can't select table for more than 6 persons");
+            GoBack.GoBackReservationOption();
             return;
         }
 
@@ -47,6 +63,7 @@ static class AdminReservation
         if (!availableTables.Any())
         {
             Console.WriteLine("No tables available for the selected time.");
+            GoBack.GoBackReservationOption();
             return;
         }
 
@@ -146,9 +163,9 @@ static class AdminReservation
 
         List<string> mailWithReservation = accountsLogic.GetMailsWithReservation();
 
-        if (mailWithReservation.Count < 1)
+        if (mailWithReservation.Count == 0)
         {
-            Console.WriteLine("How can you cancel a reservation without one?");
+            Console.WriteLine("There's no reservation to be modified\n");
             GoBack.GoBackReservationOption();
         }
 
@@ -245,7 +262,7 @@ static class AdminReservation
 
         List<string> mailWithReservation = accountsLogic.GetMailsWithReservation();
 
-        if (mailWithReservation.Count < 1)
+        if (mailWithReservation.Count == 0)
         {
             Console.WriteLine("There's no reservation to be modified");
             GoBack.GoBackReservationOption();
@@ -271,6 +288,13 @@ static class AdminReservation
         DateTime date = Calendar.CalendarDate();
         List<string> timeOptions = Calendar.GetTimeOptions(date);
 
+        if (timeOptions.Count == 0)
+        {
+            Console.WriteLine("No tables available today, try a different date");
+            GoBack.GoBackReservationOption();
+            return;
+        }
+
         var time = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
                 .Title("Select a reservation time:")
@@ -285,6 +309,21 @@ static class AdminReservation
             new TextPrompt<string>("Enter the updated amount of people: ")
             
         );
+
+        if (!int.TryParse(personCount, out int personCount1) || personCount1 <= 0)
+        {
+            Console.WriteLine("Invalid input. Please enter a valid number.");
+            GoBack.GoBackReservationOption();
+            return;
+        }
+
+        if (personCount1 > 6)
+        {
+            Console.WriteLine("Can't select table for more than 6 persons");
+            GoBack.GoBackReservationOption();
+            return;
+        }
+
         TableLayout.SeatingPlan();
         List<Tables> availableTables = accountsLogic.GetAvailableTables(date, time, int.Parse(personCount));
 
@@ -292,6 +331,7 @@ static class AdminReservation
         {
             Console.WriteLine("No tables available for the selected time.");
             GoBack.GoBackReservationOption();
+            return;
         }
 
         var tableSelection = AnsiConsole.Prompt(
@@ -338,14 +378,17 @@ static class AdminReservation
 
             Console.WriteLine($"Reservation updated:\nDate: {date:dddd, MMMM dd, yyyy}\nStart Time: {time}\nEnd Time: {reservationSelection.EndTime}\nPeople: {personCount}\nTable: {tableSelection.TableNumber}\n");
 
-            
             GoBack.GoBackReservationOption();
+
+            return;
         }
         else
         {
             Console.WriteLine("Changing Reservation aborted.");
 
             GoBack.GoBackReservationOption();
+
+            return;
         }
     }
 }
@@ -389,6 +432,14 @@ public class EmployeeReservation
         if (!int.TryParse(personCountInput, out int personCount) || personCount <= 0)
         {
             Console.WriteLine("Invalid input. Please enter a valid number.");
+            GoBack.GoBackEmployeeMenu();
+            return;
+        }
+
+        if (personCount > 6)
+        {
+            Console.WriteLine("Can't select table for more than 6 persons");
+            GoBack.GoBackEmployeeMenu();
             return;
         }
 
@@ -398,6 +449,7 @@ public class EmployeeReservation
         if (!availableTables.Any())
         {
             Console.WriteLine("No tables available for the selected time.");
+            GoBack.GoBackEmployeeMenu();
             return;
         }
 
@@ -496,10 +548,11 @@ public class EmployeeReservation
 
         List<string> mailWithReservation = accountsLogic.GetMailsWithReservation();
 
-        if (mailWithReservation.Count < 1)
+        if (mailWithReservation.Count == 0)
         {
-            Console.WriteLine("How can you cancel a reservation without one?");
+            Console.WriteLine("There's no reservation to be modified");
             GoBack.GoBackEmployeeMenu();
+            return;
         }
 
         var userMail = AnsiConsole.Prompt(
@@ -531,11 +584,13 @@ public class EmployeeReservation
             accountsLogic.RemoveSpecificReservation(userMail, reservationSelection);
             Console.WriteLine("Reservation cancelled successfully.");
             GoBack.GoBackEmployeeMenu();
+            return;
         }
         else
         {
             Console.WriteLine("Cancellation aborted.");
             GoBack.GoBackEmployeeMenu();
+            return;
         }
     }
 
@@ -570,10 +625,11 @@ public class EmployeeReservation
 
         List<string> mailWithReservation = accountsLogic.GetMailsWithReservation();
 
-        if (mailWithReservation.Count < 1)
+        if (mailWithReservation.Count == 0)
         {
             Console.WriteLine("How can you change a reservation without one?");
             GoBack.GoBackEmployeeMenu();
+            return;
         }
 
         var userMail = AnsiConsole.Prompt(
@@ -596,6 +652,13 @@ public class EmployeeReservation
         DateTime date = Calendar.CalendarDate();
         List<string> timeOptions = Calendar.GetTimeOptions(date);
 
+        if (timeOptions.Count == 0)
+        {
+            Console.WriteLine("No tables available today, try a different date");
+            GoBack.GoBackEmployeeMenu();
+            return;
+        }
+
         var time = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
                 .Title("Select a reservation time:")
@@ -610,6 +673,21 @@ public class EmployeeReservation
             new TextPrompt<string>("Enter the updated amount of people: ")
             
         );
+
+        if (!int.TryParse(personCount, out int personCount1) || personCount1 <= 0)
+        {
+            Console.WriteLine("Invalid input. Please enter a valid number.");
+            GoBack.GoBackEmployeeMenu();
+            return;
+        }
+
+        if (personCount1 > 6)
+        {
+            Console.WriteLine("Can't select table for more than 6 persons");
+            GoBack.GoBackEmployeeMenu();
+            return;
+        }
+
         TableLayout.SeatingPlan();
         List<Tables> availableTables = accountsLogic.GetAvailableTables(date, time, int.Parse(personCount));
 
@@ -617,6 +695,7 @@ public class EmployeeReservation
         {
             Console.WriteLine("No tables available for the selected time.");
             GoBack.GoBackEmployeeMenu();
+            return;
         }
 
         var tableSelection = AnsiConsole.Prompt(
@@ -664,12 +743,16 @@ public class EmployeeReservation
             Console.WriteLine($"Reservation updated:\nDate: {date:dddd, MMMM dd, yyyy}\nStart Time: {time}\nEnd Time: {reservationSelection.EndTime}\nPeople: {personCount}\nTable: {tableSelection.TableNumber}\n");
             
             GoBack.GoBackEmployeeMenu();
+
+            return;
         }
         else
         {
             Console.WriteLine("Changing Reservation aborted.");
 
             GoBack.GoBackEmployeeMenu();
+
+            return;
         }
     }
 }
