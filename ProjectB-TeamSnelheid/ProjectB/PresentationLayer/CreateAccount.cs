@@ -67,6 +67,7 @@ static class CreateAccount
 
     public static void CreateGuestAcc()
     {
+        System.Console.WriteLine("Hallo");
         SignUpChecker signUpChecker = new SignUpChecker();
         AccountsLogic accountsLogic = new AccountsLogic();
 
